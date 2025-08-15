@@ -3,8 +3,19 @@ import Link from "next/link";
 import { works } from "@app/data/works";
 import { notFound } from "next/navigation";
 
-export default function WorkDetail({ params }: { params: { slug: string } }) {
-  const work = works.find((w) => w.slug === params.slug);
+type PageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export function generateStaticParams() {
+  return works.map((w) => ({
+    slug: w.slug,
+  }));
+}
+
+export default async function WorkDetail({ params }: PageProps) {
+  const resolvedParams = await params;
+  const work = works.find((w) => w.slug === resolvedParams.slug);
   if (!work) return notFound();
 
   return (
