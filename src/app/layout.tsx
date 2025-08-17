@@ -1,5 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
+import ThemeToggle from "./components/ThemeToggle";
+import ConstellationBackground from "./components/ConstellationBackground";
 
 export const metadata = {
   title: "Portfolio",
@@ -21,7 +23,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </nav>
         </header>
-        <main className="mx-auto max-w-5xl p-6">{children}</main>
+        <main className="mx-auto max-w-5xl p-6">
+              <ThemeToggle/>
+          {children}
+          <ConstellationBackground/>
+        </main>
         <footer className="mx-auto max-w-5xl px-6 py-12 text-sm text-gray-500">
           © {new Date().getFullYear()} Bytewing
         </footer>

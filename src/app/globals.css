@@ -1,9 +1,36 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/* ---- ライト/ダーク切替用 CSS変数 ---- */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* 星空背景用（ライト） */
+  --const-bg: #ffffff; /* 背景 白 */
+  --const-dot: #000000; /* 点 黒 */
+  --const-line: rgba(0, 0, 0, 0.28); /* 線 黒(薄め) */
+}
+.dark {
+  --const-bg: #0b1020;
+  --const-dot: #cfe8ff;
+  --const-line: rgba(207, 232, 255, 0.35);
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+
+    /* 星空背景用（ダーク） */
+    --const-bg: #0b1020; /* 背景 濃紺 */
+    --const-dot: #cfe8ff; /* 点 水色 */
+    --const-line: rgba(207, 232, 255, 0.35); /* 線 水色半透明 */
+  }
+}
+
+/* Tailwind のテーマ拡張 */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -11,17 +38,14 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Body全体に適用 */
 body {
-  background: var(--background);
+  background: var(--const-bg); /* 星空キャンバスと整合 */
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 @tailwind base;
